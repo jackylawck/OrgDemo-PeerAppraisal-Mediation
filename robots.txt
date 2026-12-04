@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jackylawck.github.io/OrgDemo-PeerAppraisal-Mediation/sitemap.xml
