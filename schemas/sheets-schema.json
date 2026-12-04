@@ -1,0 +1,96 @@
+{
+  "schema_version": "3.2.0",
+  "artifact_type": "Reference Data Dictionary & Retention Mapping",
+  "worksheets": {
+    "Form_Responses": {
+      "purpose": "Asymmetric write-only intake queue for peer evaluations",
+      "columns": [
+        { "index": 0, "name": "Timestamp", "type": "DATETIME", "classification": "QUASI_IDENTIFIER", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 1, "name": "Submitter_Email", "type": "EMAIL", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 2, "name": "Group_ID", "type": "STRING", "classification": "OPERATIONAL", "retention_action": "RETAIN_AGGREGATE" },
+        { "index": 3, "name": "Appraiser_ID", "type": "STRING", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 4, "name": "Appraisee_ID", "type": "STRING", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 5, "name": "Score_Delivery", "type": "INTEGER_1_TO_5", "classification": "METRIC", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 6, "name": "Score_Collab", "type": "INTEGER_1_TO_5", "classification": "METRIC", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 7, "name": "Score_Quality", "type": "INTEGER_1_TO_5", "classification": "METRIC", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 8, "name": "Incident_Date", "type": "DATE", "classification": "CASE_CONTEXT", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 9, "name": "Factual_Evidence", "type": "TEXT", "classification": "SENSITIVE_FREE_TEXT", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 10, "name": "Queue_Status", "type": "ENUM", "classification": "SYSTEM_STATE", "retention_action": "SET_PURGED_PDPO" },
+        { "index": 11, "name": "Processed_At", "type": "ISO8601_UTC", "classification": "AUDIT_META", "retention_action": "UPDATE_TIMESTAMP" },
+        { "index": 12, "name": "Error_Detail", "type": "TEXT", "classification": "DLQ_DIAGNOSTIC", "retention_action": "REDACT_ON_PURGE" }
+      ]
+    },
+    "Roster_Config": {
+      "purpose": "Ground-truth group membership used to enforce roster & email validation",
+      "columns": [
+        { "index": 0, "name": "Group_ID", "type": "STRING", "classification": "OPERATIONAL", "retention_action": "RETAIN_AGGREGATE" },
+        { "index": 1, "name": "Student_ID", "type": "STRING", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 2, "name": "Student_Name", "type": "STRING", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 3, "name": "Email", "type": "EMAIL", "classification": "PII", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 4, "name": "Group_Base_Score", "type": "NUMBER", "classification": "METRIC", "retention_action": "RETAIN_ANONYMIZED" }
+      ]
+    },
+    "Case_Governance": {
+      "purpose": "Authoritative Finite State Machine (FSM) registry per group",
+      "columns": [
+        { "index": 0, "name": "Group_ID", "type": "STRING", "retention_action": "RETAIN_AGGREGATE" },
+        { "index": 1, "name": "FSM_State", "type": "ENUM", "retention_action": "SET_PURGED_PDPO" },
+        { "index": 2, "name": "Sample_StdDev", "type": "NUMBER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 3, "name": "Group_MAD", "type": "NUMBER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 4, "name": "Pending_Folder_ID", "type": "DRIVE_ID", "retention_action": "CLEAR_ON_PURGE" },
+        { "index": 5, "name": "Case_Folder_URL", "type": "URL", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 6, "name": "Dossier_Doc_ID", "type": "DRIVE_ID", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 7, "name": "Assigned_Mediator", "type": "EMAIL", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 8, "name": "Respondent_Reply_Logged", "type": "BOOLEAN_FLAG", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 9, "name": "Respondent_Reply_At", "type": "ISO8601_UTC", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 10, "name": "Case_Opened_At", "type": "ISO8601_UTC", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 11, "name": "Case_Closed_At", "type": "ISO8601_UTC", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 12, "name": "Purged_At", "type": "ISO8601_UTC", "retention_action": "SET_TIMESTAMP" }
+      ]
+    },
+    "Evaluation_Summary": {
+      "purpose": "Calibrated gradebook output synchronized with Case_Governance",
+      "columns": [
+        { "index": 0, "name": "Group_ID", "type": "STRING", "retention_action": "RETAIN_AGGREGATE" },
+        { "index": 1, "name": "Student_ID", "type": "STRING", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 2, "name": "Student_Name", "type": "STRING", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 3, "name": "Ratings_Received", "type": "INTEGER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 4, "name": "Raw_Avg_Score", "type": "NUMBER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 5, "name": "Calibrated_Score", "type": "NUMBER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 6, "name": "Cal_Low_Count", "type": "INTEGER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 7, "name": "Group_Sample_SD", "type": "NUMBER", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 8, "name": "FSM_State", "type": "ENUM", "retention_action": "SET_PURGED_PDPO" },
+        { "index": 9, "name": "Multiplier", "type": "NUMBER_OR_STATUS", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 10, "name": "Final_Score", "type": "NUMBER_OR_STATUS", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 11, "name": "Last_Updated", "type": "ISO8601_UTC", "retention_action": "UPDATE_TIMESTAMP" }
+      ]
+    },
+    "Notification_Outbox": {
+      "purpose": "State-gated email delivery queue with retry and dead-letter tracking",
+      "columns": [
+        { "index": 0, "name": "Msg_ID", "type": "UUID", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 1, "name": "Group_ID", "type": "STRING", "retention_action": "RETAIN_AGGREGATE" },
+        { "index": 2, "name": "Alias_Code", "type": "STRING", "retention_action": "RETAIN_ANONYMIZED" },
+        { "index": 3, "name": "Recipient_Email", "type": "EMAIL", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 4, "name": "Subject", "type": "TEXT", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 5, "name": "Body", "type": "TEXT", "retention_action": "REDACT_ON_PURGE" },
+        { "index": 6, "name": "Delivery_Status", "type": "ENUM", "retention_action": "SET_PURGED_PDPO" },
+        { "index": 7, "name": "Retry_Count", "type": "INTEGER", "retention_action": "RETAIN_AUDIT_META" },
+        { "index": 8, "name": "Updated_At", "type": "ISO8601_UTC", "retention_action": "UPDATE_TIMESTAMP" }
+      ]
+    },
+    "Audit_Log": {
+      "purpose": "Append-only zero-PII SHA-256 hash chain; actor identities become unlinkable after term-end HMAC key destruction",
+      "columns": [
+        { "index": 0, "name": "Seq_No", "type": "STRING_INT", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 1, "name": "Timestamp_UTC", "type": "ISO8601_UTC", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 2, "name": "Event_Type", "type": "STRING", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 3, "name": "Group_ID", "type": "STRING", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 4, "name": "Actor_HMAC_64", "type": "HEX_64", "retention_action": "CRYPTO_SHREDDED_VIA_KEY_DESTRUCTION" },
+        { "index": 5, "name": "Zero_PII_Summary", "type": "STRING", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 6, "name": "Prev_Hash", "type": "SHA256_HEX", "retention_action": "IMMUTABLE_ZERO_PII" },
+        { "index": 7, "name": "Chain_Hash", "type": "SHA256_HEX", "retention_action": "IMMUTABLE_ZERO_PII" }
+      ]
+    }
+  }
+}
