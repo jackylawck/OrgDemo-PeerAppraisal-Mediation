@@ -2,11 +2,11 @@
 
 window.PEER_APPRAISAL_I18N = {
   "zh-HK": {
-    pageTitle: "OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型 — 羅子淇 (Jacky Law)",
-    repoBadge: "OrgDemo-PeerAppraisal-Mediation · 參考原型 v3.2.0 · 羅子淇 (Jacky Law)",
+    pageTitle: "OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型",
+    repoBadge: "OrgDemo-PeerAppraisal-Mediation · 參考原型 v3.2.0",
     langToggle: "English",
     heroTitle: "校園小組互評與爭議調解管治參考原型",
-    heroSubtitle: "作者：羅子淇 (Jacky Law)｜面向大專院校與教育機構的零授權同儕評核、搭便車（Free-rider）例外隔離與防篡改偵測審計示範（Google Workspace 參考實作）",
+    heroSubtitle: "面向大專院校與教育機構的零授權同儕評核、搭便車（Free-rider）例外隔離與防篡改偵測審計示範（Google Workspace 參考實作）",
     pills: [
       "零 AI 確定性規則引擎",
       "對齊香港 PDPO 資料保留與粉碎原則",
@@ -125,7 +125,7 @@ window.PEER_APPRAISAL_I18N = {
       brokenPrev: (row) => `🚨 斷鏈警報：第 ${row} 列前序指紋不符（疑似插行或刪行）`,
       tampered: (row) => `🚨 篡改警報：第 ${row} 列重算 SHA-256 與儲存指紋不符！`
     },
-    footerCredit: "OrgDemo-PeerAppraisal-Mediation · 羅子淇 (Jacky Law) 開源參考實作 · 非官方認證之架構示範原型",
+    footerCredit: "OrgDemo-PeerAppraisal-Mediation · 開源管治參考實作 · 非官方認證之架構示範原型",
     footerLinks: {
       repo: "GitHub 儲存庫",
       compliance: "法規適用與零 AI 聲明",
@@ -134,11 +134,11 @@ window.PEER_APPRAISAL_I18N = {
   },
 
   en: {
-    pageTitle: "OrgDemo-PeerAppraisal-Mediation | Academic Peer Evaluation & Mediation Prototype — Jacky Law (羅子淇)",
-    repoBadge: "OrgDemo-PeerAppraisal-Mediation · Reference Prototype v3.2.0 · Jacky Law (羅子淇)",
+    pageTitle: "OrgDemo-PeerAppraisal-Mediation | Academic Peer Evaluation & Mediation Prototype",
+    repoBadge: "OrgDemo-PeerAppraisal-Mediation · Reference Prototype v3.2.0",
     langToggle: "繁體中文",
     heroTitle: "Academic Peer Appraisal & Mediation Governance Prototype",
-    heroSubtitle: "Author: Jacky Law (羅子淇) | Zero-license Google Workspace reference implementation for peer evaluation, free-rider anomaly isolation, and tamper-evident audit logging",
+    heroSubtitle: "Zero-license Google Workspace reference implementation for peer evaluation, free-rider anomaly isolation, and tamper-evident audit logging",
     pills: [
       "Zero-AI Deterministic Rules",
       "Aligned with HK PDPO Retention & Shredding",
@@ -257,7 +257,7 @@ window.PEER_APPRAISAL_I18N = {
       brokenPrev: (row) => `🚨 Chain Break: Row ${row} Prev_Hash Mismatch (Row Insert/Delete Suspected)`,
       tampered: (row) => `🚨 Tampering Detected: Row ${row} Recomputed SHA-256 Mismatch!`
     },
-    footerCredit: "OrgDemo-PeerAppraisal-Mediation · Jacky Law (羅子淇) Open-Source Reference Implementation · Non-Certified Prototype",
+    footerCredit: "OrgDemo-PeerAppraisal-Mediation · Open-Source Governance Reference Implementation · Non-Certified Prototype",
     footerLinks: {
       repo: "GitHub Repository",
       compliance: "Compliance Scoping & Zero-AI",
