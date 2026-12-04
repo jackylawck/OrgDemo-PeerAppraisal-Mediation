@@ -1,0 +1,17 @@
+{
+  "name": "OrgDemo-PeerAppraisal-Mediation",
+  "short_name": "PeerMediation",
+  "description": "Zero-license, deterministic Google Workspace reference prototype for academic peer evaluation, free-rider isolation, and SHA-256 audit logging.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#102a43",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
