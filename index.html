@@ -8,8 +8,8 @@
   <meta name="google-site-verification" content="JZ5UohX-CcP_fQV0_DI9VadkKY4ZoTTkUifL88-fIcY" />
 
   <!-- 基礎 SEO 核心標籤 -->
-  <title>OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型</title>
-  <meta name="description" content="OrgDemo-PeerAppraisal-Mediation 是一個面向大專院校、學校及非牟利培訓機構的零授權小組互評與爭議調解管治參考實作原型。基於 Google Workspace 與零 AI 確定性規則引擎，示範五道合規閘門、Drive 權限隔離、姓名自動脫敏、SHA-256 防篡改偵測審計鏈與 PDPO 密碼學粉碎流程。" />
+  <title>OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議處理參考示範</title>
+  <meta name="description" content="OrgDemo-PeerAppraisal-Mediation 是一個面向大專院校、學校及非牟利培訓機構的零授權小組互評與爭議調解管治參考實作原型。基於 Google Workspace 與零 AI 確定性規則引擎，示範防亂打分核實、保密卷宗隔離、姓名自動隱藏、SHA-256 防篡改存證與 PDPO 90 天自動清除流程。" />
   <meta name="keywords" content="OrgDemo-PeerAppraisal-Mediation, 小組互評系統, Free-rider 偵測, 大學課程管治, 爭議調解隔離, Google Workspace, Apps Script, Drive ACL, SHA-256 雜湊鏈, PDPO 資料保留, Governance-as-Code, 參考實作" />
   <meta name="author" content="羅子淇 (Jacky Law)" />
   <meta name="robots" content="index, follow" />
@@ -21,8 +21,8 @@
   <!-- Open Graph / LinkedIn / WhatsApp 社交預覽卡片 -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jackylawck.github.io/OrgDemo-PeerAppraisal-Mediation/" />
-  <meta property="og:title" content="OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型" />
-  <meta property="og:description" content="零 AI 確定性規則引擎：示範評核者中心化校準、Free-rider 例外隔離、Drive 打破繼承權限、SHA-256 防篡改偵測審計鏈與 90 天 PDPO 密碼學粉碎。" />
+  <meta property="og:title" content="OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議處理參考示範" />
+  <meta property="og:description" content="無需額外軟件費用、零 AI 透明規則：協助學校公平處理小組專題「搭便車」爭議、自動隱藏學生姓名並於 90 天後自動清除個資。" />
   <meta property="og:image" content="https://jackylawck.github.io/OrgDemo-PeerAppraisal-Mediation/icon.svg" />
   <meta property="og:image:alt" content="OrgDemo-PeerAppraisal-Mediation 管治參考架構圖示" />
   <meta property="og:locale" content="zh_HK" />
@@ -31,8 +31,8 @@
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="OrgDemo-PeerAppraisal-Mediation | Academic Peer Appraisal & Mediation Prototype" />
-  <meta name="twitter:description" content="Zero-license, deterministic Google Workspace reference implementation for peer evaluation, free-rider anomaly isolation, SHA-256 audit logging, and PDPO crypto-shredding." />
+  <meta name="twitter:title" content="OrgDemo-PeerAppraisal-Mediation | Academic Peer Evaluation & Mediation Demo" />
+  <meta name="twitter:description" content="Zero-license, zero-AI Google Workspace reference prototype helping educators handle group project free-riding fairly, privately, and auditable against grade appeals." />
   <meta name="twitter:image" content="https://jackylawck.github.io/OrgDemo-PeerAppraisal-Mediation/icon.svg" />
 
   <!-- PWA 與行動裝置設定 -->
@@ -90,67 +90,84 @@
   <header>
     <div class="container">
       <div class="top-bar">
-        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-PeerAppraisal-Mediation · 參考原型 v3.2.0</span>
+        <span id="repoBadge" class="repo-badge" data-i18n="repoBadge">OrgDemo-PeerAppraisal-Mediation · 教學參考原型 v3.2.0</span>
         <button id="langBtn" class="lang-btn" type="button" data-i18n="langToggle">English</button>
       </div>
-      <h1 id="heroTitle" data-i18n="heroTitle">校園小組互評與爭議調解管治參考原型</h1>
-      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">面向大專院校與教育機構的零授權同儕評核、搭便車（Free-rider）例外隔離與防篡改偵測審計示範（Google Workspace 參考實作）</p>
+      <h1 id="heroTitle" data-i18n="heroTitle">校園小組互評與「搭便車」爭議處理示範</h1>
+      <p id="heroSubtitle" class="subtitle" data-i18n="heroSubtitle">無需額外軟件費用，善用學校現有 Google 表單與試算表：自動核實同儕評分、保密調解分工爭議，並於學期後自動清除學生個資</p>
       <div class="pill-row">
-        <span class="pill" data-i18n="pills.0">零 AI 確定性規則引擎</span>
-        <span class="pill" data-i18n="pills.1">對齊香港 PDPO 資料保留與粉碎原則</span>
-        <span class="pill" data-i18n="pills.2">參考調解保密及自然公義程序原則</span>
-        <span class="pill" data-i18n="pills.3">控制項對齊 ISO 27001 / 27701</span>
-        <span class="pill" data-i18n="pills.4">100% 本地零留存互動沙盒</span>
+        <span class="pill" data-i18n="pills.0">無需額外付費軟件</span>
+        <span class="pill" data-i18n="pills.1">零 AI（計分規則透明可查）</span>
+        <span class="pill" data-i18n="pills.2">防報復性打分與洩密</span>
+        <span class="pill" data-i18n="pills.3">90 天自動清除學生個資</span>
+        <span class="pill" data-i18n="pills.4">本頁為純瀏覽器互動體驗，不儲存資料</span>
       </div>
     </div>
   </header>
 
   <main class="container">
+    <!-- 導覽列：給學校同事 30 秒看懂系統價值 -->
+    <section class="intro-grid" aria-label="系統核心功能簡介">
+      <div class="intro-item">
+        <div class="intro-title" data-i18n="steps.0.title">① 防止亂打分與跨組代填</div>
+        <p class="intro-desc" data-i18n="steps.0.desc">自動核對班級名冊、禁止自己評自己；給極低分時必須寫明日期與具體事例，並自動校準各人評分寬嚴。</p>
+      </div>
+      <div class="intro-item">
+        <div class="intro-title" data-i18n="steps.1.title">② 遇爭議先凍結・保密約談</div>
+        <p class="intro-desc" data-i18n="steps.1.desc">偵測到「搭便車」爭議時不會直接扣分，而是自動建立獨立保密檔案、隱藏真實姓名，讓老師先聽取雙方解釋。</p>
+      </div>
+      <div class="intro-item">
+        <div class="intro-title" data-i18n="steps.2.title">③ 應對成績上訴・免忘刪檔</div>
+        <p class="intro-desc" data-i18n="steps.2.desc">所有處理步驟均有防偽紀錄可供查核；結案 90 天後自動清空學生姓名、電郵與評語，對齊香港私隱條例原則。</p>
+      </div>
+    </section>
+
     <div class="grid-2">
-      <!-- 面板 1：提交與五道合規閘門模擬 -->
+      <!-- 面板 1：課堂情境模擬 -->
       <section class="card" aria-labelledby="panelIntakeHeading">
-        <h2 id="panelIntakeHeading" data-i18n="panelIntakeTitle">1. 互評表單與五道治理閘門模擬</h2>
+        <h2 id="panelIntakeHeading" data-i18n="panelIntakeTitle">1. 選擇課堂情境試玩（模擬學生提交表單）</h2>
 
         <div class="form-group">
-          <label for="simGroup" data-i18n="lblGroup">教學專題組別（Roster 基準名單）</label>
+          <label for="simGroup" data-i18n="lblGroup">選擇模擬小組</label>
           <select id="simGroup">
             <option value="G01">[G01] 3 人常規組（Alex / Bella / Chris）</option>
             <option value="G02">[G02] 3 人爭議組（Grace / Kevin / Tony）</option>
-            <option value="G04">[G04] 2 人極小組（Leo / Amy · 強制人工覆核）</option>
+            <option value="G04">[G04] 2 人極小組（Leo / Amy · 自動轉老師覆核）</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="simScenario" data-i18n="lblScenario">提交情境與規則引擎測試路徑</label>
+          <label for="simScenario" data-i18n="lblScenario">選擇常見課堂狀況</label>
           <select id="simScenario">
-            <option value="NORMAL">✅ 常規協作：寬嚴校準後分數平穩（自動加權結算）</option>
-            <option value="FREE_RIDER">🛡️ 異常共識：低分附日期與事實（觸發調解隔離防火牆）</option>
-            <option value="NO_EVIDENCE">⚠️ 舉證不足：給予極低分但缺日期或實證（閘門 5 攔截）</option>
-            <option value="ROSTER_FAIL">🚨 冒名／跨組：非名冊成員或電郵不符（閘門 2 攔截）</option>
-            <option value="SELF_EVAL">🚫 自我評分：評核人與被評人相同（閘門 3 攔截）</option>
+            <option value="NORMAL">✅ 分工正常：各組員評分平穩（系統自動計算微調分數）</option>
+            <option value="FREE_RIDER">🛡️ 懷疑搭便車：低分附日期與事例（暫緩計分並啟動保密約談）</option>
+            <option value="NO_EVIDENCE">⚠️ 情緒化低分：給極低分但沒寫日期或原因（系統自動攔截）</option>
+            <option value="ROSTER_FAIL">🚨 填錯或冒名：非該組學生或登入電郵不符（系統自動攔截）</option>
+            <option value="SELF_EVAL">🚫 自己評自己：評分人與被評人相同（系統自動攔截）</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="simEvidence" data-i18n="lblEvidence">客觀貢獻實證（測試卷宗自動將姓名脫敏為 [Member-X]）</label>
+          <label for="simEvidence" data-i18n="lblEvidence">學生填寫的具體事例（試試看右側如何自動隱藏真實姓名）</label>
           <input id="simEvidence" type="text" maxlength="200" value="Tony 連續三次缺席會議，11月18日截止前未交付負責章節，由黃嘉欣協助補寫" />
+          <div class="field-hint" data-i18n="evidenceHint">提示：你可以隨意修改句中的「Tony」或「黃嘉欣」，觀察系統如何自動換成匿名代號。</div>
         </div>
 
-        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">執行確定性閘門、有限狀態機與權限隔離</button>
+        <button id="simRunBtn" class="btn-primary" type="button" data-i18n="btnRun">▶ 模擬學生提交並查看系統反應</button>
       </section>
 
-      <!-- 面板 2：職責分離、有限狀態機與權限隔離視角 -->
+      <!-- 面板 2：各方視角與私隱權限 -->
       <section class="card" aria-labelledby="panelRbacHeading">
         <div class="card-header-row">
-          <h2 id="panelRbacHeading" data-i18n="panelRbacTitle">2. 職責分離與有限狀態機（FSM）視角</h2>
-          <span id="fsmBadge" class="fsm-badge">FSM: NORMAL_AUTO_GRADED</span>
+          <h2 id="panelRbacHeading" data-i18n="panelRbacTitle">2. 各方實際看到的畫面與權限（保障私隱）</h2>
+          <span id="fsmBadge" class="fsm-badge">目前狀態：爭議凍結・保密約談</span>
         </div>
 
         <div class="role-tabs" role="tablist">
           <button id="tabStudent" class="role-tab active-student" type="button" data-i18n="tabs.STUDENT">一般學生</button>
-          <button id="tabInstructor" class="role-tab" type="button" data-i18n="tabs.INSTRUCTOR">課程導師</button>
-          <button id="tabMediator" class="role-tab" type="button" data-i18n="tabs.MEDIATOR">獨立調解員</button>
-          <button id="tabWitness" class="role-tab" type="button" data-i18n="tabs.WITNESS">外部見證人</button>
+          <button id="tabInstructor" class="role-tab" type="button" data-i18n="tabs.INSTRUCTOR">課程老師</button>
+          <button id="tabMediator" class="role-tab" type="button" data-i18n="tabs.MEDIATOR">調解同事</button>
+          <button id="tabWitness" class="role-tab" type="button" data-i18n="tabs.WITNESS">教務核數 (外部見證)</button>
         </div>
 
         <div id="notifyPreview" class="adaptive-card-preview">
@@ -163,21 +180,21 @@
           <table>
             <thead>
               <tr>
-                <th data-i18n="thResource">受控 Google Workspace 資源</th>
-                <th data-i18n="thAccess">當前角色之實際權限邊界</th>
+                <th data-i18n="thResource">學校 Google Workspace 檔案</th>
+                <th data-i18n="thAccess">上方選定角色可否查看？</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td data-i18n="resSheets">📊 原始互評佇列與名冊試算表（Sheets）</td>
+                <td data-i18n="resSheets">📊 全班原始評分與名冊（Google Sheets）</td>
                 <td id="permSheets" class="status-locked"></td>
               </tr>
               <tr>
-                <td data-i18n="resVault">📁 保密調解個案卷宗（Drive API v3 打破繼承）</td>
+                <td data-i18n="resVault">📁 爭議小組保密檔案（Google Drive 獨立鎖定）</td>
                 <td id="permVault" class="status-locked"></td>
               </tr>
               <tr>
-                <td data-i18n="resAudit">🔐 零個資審計雜湊鏈（Audit_Log）</td>
+                <td data-i18n="resAudit">🔐 防竄改成績存證紀錄（供成績上訴查核）</td>
                 <td id="permAudit" class="status-locked"></td>
               </tr>
             </tbody>
@@ -186,27 +203,28 @@
       </section>
     </div>
 
-    <!-- 面板 3：SHA-256 防篡改偵測與 PDPO 密碼學粉碎模擬 -->
+    <!-- 面板 3：成績上訴存證與 90 天自動清除示範 -->
     <section class="card" aria-labelledby="panelAuditHeading">
-      <h2 id="panelAuditHeading" data-i18n="panelAuditTitle">3. SHA-256 防篡改偵測審計鏈與 90 天 PDPO 密碼學粉碎模擬</h2>
+      <h2 id="panelAuditHeading" data-i18n="panelAuditTitle">3. 成績上訴防偽存證與 90 天自動清除個資示範</h2>
+      <p class="helper-note" data-i18n="auditHelper">💡 為什麼需要這一欄？若有學生質疑分數事後遭人改動，可按「檢查紀錄」即時核對防偽指紋；學期結束 90 天後，系統會自動遮蔽學生姓名與評語並銷毀配對密鑰，減輕老師忘記刪檔的私隱風險。</p>
       <div class="audit-controls">
-        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 驗證雜湊鏈完整性</button>
+        <button id="verifyChainBtn" class="btn-secondary" type="button" data-i18n="btnVerify">🔍 檢查紀錄有否被改動</button>
         <button id="tamperRowBtn" class="btn-danger" type="button"></button>
-        <button id="purgeDemoBtn" class="btn-warn" type="button" data-i18n="btnPurge">🗑️ 模擬 90 天 PDPO 遮蔽與密鑰粉碎</button>
-        <button id="resetDemoBtn" class="btn-secondary" type="button" data-i18n="btnReset">🔄 重置模擬環境</button>
+        <button id="purgeDemoBtn" class="btn-warn" type="button" data-i18n="btnPurge">🗑️ 模擬 90 天後自動清除個資</button>
+        <button id="resetDemoBtn" class="btn-secondary" type="button" data-i18n="btnReset">🔄 重新開始示範</button>
         <span id="chainStatusBadge" class="status-ok status-badge"></span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th data-i18n="auditHeaders.seq">序號</th>
-              <th data-i18n="auditHeaders.eventType">事件類別</th>
+              <th data-i18n="auditHeaders.seq">編號</th>
+              <th data-i18n="auditHeaders.eventType">系統處理動作</th>
               <th data-i18n="auditHeaders.group">組別</th>
-              <th data-i18n="auditHeaders.actorHmac">操作者 HMAC-64</th>
-              <th data-i18n="auditHeaders.summary">零個資事件摘要</th>
-              <th data-i18n="auditHeaders.prevHash">前序指紋</th>
-              <th data-i18n="auditHeaders.chainHash">本列指紋（SHA-256）</th>
+              <th data-i18n="auditHeaders.actorHmac">操作者匿名代號</th>
+              <th data-i18n="auditHeaders.summary">紀錄摘要（不含學生個資）</th>
+              <th data-i18n="auditHeaders.prevHash">前筆防偽指紋</th>
+              <th data-i18n="auditHeaders.chainHash">本筆防偽指紋 (SHA-256)</th>
             </tr>
           </thead>
           <tbody id="auditTableBody"></tbody>
@@ -215,11 +233,11 @@
     </section>
 
     <footer>
-      <div data-i18n="footerCredit">OrgDemo-PeerAppraisal-Mediation · 開源管治參考實作 · 非官方認證之架構示範原型</div>
+      <div data-i18n="footerCredit">OrgDemo-PeerAppraisal-Mediation · 開源教學管治參考實作 · 非官方認證之架構示範原型</div>
       <div class="footer-links">
-        <a href="https://github.com/jackylawck/OrgDemo-PeerAppraisal-Mediation" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.repo">GitHub 儲存庫</a> ·
+        <a href="https://github.com/jackylawck/OrgDemo-PeerAppraisal-Mediation" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.repo">GitHub 儲存庫與完整部署指南</a> ·
         <a href="https://github.com/jackylawck/OrgDemo-PeerAppraisal-Mediation/blob/main/COMPLIANCE_SCOPING.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.compliance">法規適用與零 AI 聲明</a> ·
-        <a href="https://github.com/jackylawck/OrgDemo-PeerAppraisal-Mediation/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.security">安全政策與免責邊界</a>
+        <a href="https://github.com/jackylawck/OrgDemo-PeerAppraisal-Mediation/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerLinks.security">安全邊界與免責聲明</a>
       </div>
     </footer>
   </main>
