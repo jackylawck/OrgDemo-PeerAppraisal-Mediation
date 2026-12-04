@@ -1,0 +1,21 @@
+{
+  "architecture": "Decoupled Time-Driven Governance Triggers (Google Apps Script)",
+  "concurrency_control": "Global re-entrant LockService.getScriptLock() with mandatory SpreadsheetApp.flush()",
+  "triggers": [
+    {
+      "handler": "processBatchQueue",
+      "cadence": "EVERY_5_MINUTES",
+      "role": "Five-gate validation -> Two-phase evaluation -> Drive v3 vault provisioning -> State-gated Outbox dispatch"
+    },
+    {
+      "handler": "sendDailyWitnessDigest",
+      "cadence": "DAILY_23_00_HKT",
+      "role": "Runs verifyAuditIntegrity() and dispatches daily SHA-256 Root Hash to independent external witness inbox"
+    },
+    {
+      "handler": "enforceRetentionPolicy",
+      "cadence": "WEEKLY_SUNDAY_02_00_HKT",
+      "role": "Reconciles unclosed roster groups, alerts overdue cases, executes 90-day 5-sheet redaction + Drive v3 deletion + term-end HMAC key destruction"
+    }
+  ]
+}
