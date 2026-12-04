@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   let currentLang = resolveInitialLang();
-  let currentRole = "STUDENT";
+  let currentRole = "MEDIATOR";
   let isTampered = false;
   let originalRow2Summary = null;
   let isShredded = false;
@@ -207,8 +207,8 @@ document.addEventListener("DOMContentLoaded", () => {
       tdActor.className = "hash-mono";
       tdActor.title = row.actorHmac;
       tdActor.textContent = row.actorHmac.startsWith("SYSTEM_")
-        ? "SYSTEM_DAEMON_FIXED"
-        : `${row.actorHmac.slice(0, 14)}...`;
+        ? "SYSTEM_AUTO"
+        : `${row.actorHmac.slice(0, 12)}...`;
 
       const tdSummary = document.createElement("td");
       tdSummary.className = "hash-mono";
@@ -217,12 +217,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const tdPrev = document.createElement("td");
       tdPrev.className = "hash-mono";
       tdPrev.title = row.prevHash;
-      tdPrev.textContent = row.prevHash === GENESIS_HASH ? "GENESIS_0000..." : `${row.prevHash.slice(0, 14)}...`;
+      tdPrev.textContent = row.prevHash === GENESIS_HASH ? "GENESIS_0000..." : `${row.prevHash.slice(0, 12)}...`;
 
       const tdHash = document.createElement("td");
       tdHash.className = "hash-mono";
       tdHash.title = row.chainHash;
-      tdHash.textContent = `${row.chainHash.slice(0, 18)}...`;
+      tdHash.textContent = `${row.chainHash.slice(0, 16)}...`;
 
       tr.append(tdSeq, tdEvent, tdGroup, tdActor, tdSummary, tdPrev, tdHash);
       fragment.appendChild(tr);
@@ -296,7 +296,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const n = dict.notifications;
     const mp = dict.metaPrefix;
 
-    fsmBadge.textContent = `FSM: ${lastOutcome.fsmState}`;
+    const humanFsm = dict.fsmLabels[lastOutcome.fsmState] || lastOutcome.fsmState;
+    fsmBadge.textContent = currentLang === "en" ? `Status: ${humanFsm}` : `目前狀態：${humanFsm}`;
 
     const tabs = [
       { el: tabStudent, role: "STUDENT", cls: "active-student" },
@@ -313,7 +314,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const isMediation = lastOutcome.fsmState === "MEDIATION_FROZEN";
     const isPurged = lastOutcome.fsmState === "PURGED_PDPO";
 
-    // 更新資源存取權限表
     if (currentRole === "STUDENT") {
       permSheets.className = "status-locked";
       permSheets.textContent = p.studentSheets;
@@ -344,8 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
       permAudit.textContent = p.witAudit;
     }
 
-    // 更新角色預覽卡片
-    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].chainHash.slice(0, 18) : GENESIS_HASH.slice(0, 18);
+    const headHash = auditLedger.length > 0 ? auditLedger[auditLedger.length - 1].chainHash.slice(0, 16) : GENESIS_HASH.slice(0, 16);
     const keyStatusText = isShredded ? mp.keyShredded : mp.keyActive;
 
     if (currentRole === "WITNESS") {
@@ -377,7 +376,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else if (currentRole === "INSTRUCTOR") {
       notifyPreview.className = isMediation ? "adaptive-card-preview alert-danger" : "adaptive-card-preview alert-ok";
-      cardTitle.textContent = n.instTitle(lastOutcome.groupId, lastOutcome.fsmState);
+      cardTitle.textContent = n.instTitle(lastOutcome.groupId, humanFsm);
       if (lastOutcome.fsmState === "MANUAL_REVIEW_REQUIRED") {
         cardDesc.textContent = n.instDescManual;
       } else if (isMediation) {
@@ -462,7 +461,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (auditLedger.length < 2) return;
     if (!isTampered) {
       originalRow2Summary = auditLedger[1].summary;
-      auditLedger[1].summary = "TAMPERED_BY_INSIDER_SCORE_MODIFIED";
+      auditLedger[1].summary = "TAMPERED_SCORE_MODIFIED";
       isTampered = true;
     } else {
       auditLedger[1].summary = originalRow2Summary;
