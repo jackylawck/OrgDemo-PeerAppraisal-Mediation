@@ -2,11 +2,11 @@
 
 window.PEER_APPRAISAL_I18N = {
   "zh-HK": {
-    pageTitle: "OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型",
-    repoBadge: "OrgDemo-PeerAppraisal-Mediation · 參考原型 v3.2.0",
+    pageTitle: "OrgDemo-PeerAppraisal-Mediation | 校園小組互評與爭議調解管治參考原型 — 羅子淇 (Jacky Law)",
+    repoBadge: "OrgDemo-PeerAppraisal-Mediation · 參考原型 v3.2.0 · 羅子淇 (Jacky Law)",
     langToggle: "English",
     heroTitle: "校園小組互評與爭議調解管治參考原型",
-    heroSubtitle: "面向大專院校與教育機構的零授權同儕評核、搭便車（Free-rider）例外隔離與防篡改偵測審計示範（Google Workspace 參考實作）",
+    heroSubtitle: "作者：羅子淇 (Jacky Law)｜面向大專院校與教育機構的零授權同儕評核、搭便車（Free-rider）例外隔離與防篡改偵測審計示範（Google Workspace 參考實作）",
     pills: [
       "零 AI 確定性規則引擎",
       "對齊香港 PDPO 資料保留與粉碎原則",
@@ -134,11 +134,11 @@ window.PEER_APPRAISAL_I18N = {
   },
 
   en: {
-    pageTitle: "OrgDemo-PeerAppraisal-Mediation | Academic Peer Evaluation & Mediation Prototype",
-    repoBadge: "OrgDemo-PeerAppraisal-Mediation · Reference Prototype v3.2.0",
+    pageTitle: "OrgDemo-PeerAppraisal-Mediation | Academic Peer Evaluation & Mediation Prototype — Jacky Law (羅子淇)",
+    repoBadge: "OrgDemo-PeerAppraisal-Mediation · Reference Prototype v3.2.0 · Jacky Law (羅子淇)",
     langToggle: "繁體中文",
     heroTitle: "Academic Peer Appraisal & Mediation Governance Prototype",
-    heroSubtitle: "Zero-license Google Workspace reference implementation for peer evaluation, free-rider anomaly isolation, and tamper-evident audit logging",
+    heroSubtitle: "Author: Jacky Law (羅子淇) | Zero-license Google Workspace reference implementation for peer evaluation, free-rider anomaly isolation, and tamper-evident audit logging",
     pills: [
       "Zero-AI Deterministic Rules",
       "Aligned with HK PDPO Retention & Shredding",
